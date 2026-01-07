@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-key="home">首頁</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link" data-key="categories">解決方案</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=membership" data-key="membership">内容系统</a></li>
+                        <li><a href="category.html?type=currency" data-key="currency">博客系统</a></li>
+                        <li><a href="category.html?type=points" data-key="points">商城系统</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 支付标题 -->
+    <div class="payment-header">
+        <div class="container">
+            <h1 data-key="direct-payment">软件服务支付</h1>
+            <p data-key="payment-description">选择支付方式购买软件服务</p>
+        </div>
+    </div>
+
+    <!-- 支付页面 -->
+    <main class="payment-page">
+        <div class="container">
+            <div class="payment-content">
+                <div class="payment-methods">
+                    <h2 data-key="select-payment">选择支付方式</h2>
+                    
+                    <!-- 支付宝 -->
+                    <div class="payment-method" id="alipay-method">
+                        <div class="method-header">
+                            <input type="radio" name="payment-method" value="alipay" id="alipay" checked>
+                            <label for="alipay">
+                                <i class="fab fa-alipay"></i>
+                                <span data-key="alipay">支付宝</span>
+                            </label>
+                        </div>
+                        <div class="method-content active">
+                            <div class="qr-payment">
+                                <div class="qr-code">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=alipay://payment" data-key="alipay-qr" alt="支付宝二维码">
+                                </div>
+                                <div class="qr-instructions">
+                                    <h4 data-key="scan-to-pay">扫码支付</h4>
+                                    <p data-key="alipay-instruction">请使用支付宝扫描二维码完成支付</p>
+                                    <div class="payment-amount">
+                                        <span data-key="amount">支付金额：</span>
+                                        <span class="amount" id="alipay-amount">$4.99</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 微信支付 -->
+                    <div class="payment-method" id="wechat-method">
+                        <div class="method-header">
+                            <input type="radio" name="payment-method" value="wechat" id="wechat">
+                            <label for="wechat">
+                                <i class="fab fa-weixin"></i>
+                                <span data-key="wechat-pay">微信支付</span>
+                            </label>
+                        </div>
+                        <div class="method-content">
+                            <div class="qr-payment">
+                                <div class="qr-code">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=weixin://payment" data-key="wechat-qr" alt="微信支付二维码">
+                                </div>
+                                <div class="qr-instructions">
+                                    <h4 data-key="scan-to-pay">扫码支付</h4>
+                                    <p data-key="wechat-instruction">请使用微信扫描二维码完成支付</p>
+                                    <div class="payment-amount">
+                                        <span data-key="amount">支付金额：</span>
+                                        <span class="amount" id="wechat-amount">$4.99</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 信用卡支付 -->
+                    <div class="payment-method" id="card-method">
+                        <div class="method-header">
+                            <input type="radio" name="payment-method" value="card" id="card">
+                            <label for="card">
+                                <i class="fas fa-credit-card"></i>
+                                <span data-key="credit-card">信用卡</span>
+                            </label>
+                        </div>
+                        <div class="method-content">
+                            <form class="card-form">
+                                <div class="form-group">
+                                    <label for="card-number" data-key="card-number">卡号</label>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    <div class="card-icons">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <i class="fab fa-cc-mastercard"></i>
+                                        <i class="fab fa-cc-amex"></i>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry" data-key="expiry-date">有效期</label>
+                                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv" data-key="cvv">CVV</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardholder" data-key="cardholder-name">持卡人姓名</label>
+                                    <input type="text" id="cardholder" placeholder="请输入持卡人姓名">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- 银行转账 -->
+                    <div class="payment-method" id="bank-method">
+                        <div class="method-header">
+                            <input type="radio" name="payment-method" value="bank" id="bank">
+                            <label for="bank">
+                                <i class="fas fa-university"></i>
+                                <span data-key="bank-transfer">银行转账</span>
+                            </label>
+                        </div>
+                        <div class="method-content">
+                            <div class="bank-info">
+                                <h4 data-key="bank-details">银行账户信息</h4>
+                                <div class="bank-details">
+                                    <div class="detail-row">
+                                        <span data-key="bank-name">银行名称：</span>
+                                        <span data-key="icbc">中国工商银行</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span data-key="account-name">账户名称：</span>
+                                        <span data-key="company-name">软件服务有限公司</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span data-key="account-number">账户号码：</span>
+                                        <span data-key="account-number-value">1234 5678 9012 3456 789</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span data-key="amount">转账金额：</span>
+                                        <span class="amount" id="bank-amount">$4.99</span>
+                                    </div>
+                                </div>
+                                <p class="bank-note" data-key="bank-note">请在转账备注中填写您的订单号，我们将在收到转账后1-2个工作日内处理您的订单。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 支付信息 -->
+                <div class="payment-summary">
+                    <div class="summary-card">
+                        <h3 data-key="payment-details">支付详情</h3>
+                        
+                        <div class="payment-info">
+                            <div class="info-row">
+                                <span data-key="payment-amount">支付金额：</span>
+                                <span class="amount" id="payment-amount">$4.99</span>
+                            </div>
+                            <div class="info-row">
+                                <span data-key="order-items">购买商品：</span>
+                                <span id="order-items-count">0件商品</span>
+                            </div>
+                        </div>
+
+                        <!-- 商品列表 -->
+                        <div class="payment-items" id="payment-items">
+                            <!-- 商品列表将通过JS动态生成 -->
+                        </div>
+
+                        <div class="benefits-list">
+                            <h4 data-key="benefits">服务权益</h4>
+                            <ul>
+                                <li data-key="benefit1">专业技术支持</li>
+                                <li data-key="benefit2">系统定期更新</li>
+                                <li data-key="benefit3">优先客服支持</li>
+                                <li data-key="benefit4">定制开发服务</li>
+                            </ul>
+                        </div>
+
+                        <div class="payment-breakdown">
+                            <div class="breakdown-row">
+                                <span data-key="subtotal">商品小计：</span>
+                                <span id="payment-subtotal">$4.99</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span data-key="shipping">服务费：</span>
+                                <span id="payment-shipping">$0.00</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span data-key="tax">税费：</span>
+                                <span id="payment-tax">$0.00</span>
+                            </div>
+                            <div class="breakdown-row discount">
+                                <span data-key="discount">优惠：</span>
+                                <span id="payment-discount">-$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="breakdown-row total">
+                                <span data-key="total-amount">应付金额：</span>
+                                <span id="payment-total">$4.99</span>
+                            </div>
+                        </div>
+
+                        <div class="payment-timer">
+                            <div class="timer-info">
+                                <i class="fas fa-clock"></i>
+                                <span data-key="payment-timeout">请在</span>
+                                <span class="countdown" id="countdown">14:59</span>
+                                <span data-key="minutes-complete">分钟内完成支付</span>
+                            </div>
+                        </div>
+
+                        <div class="payment-actions">
+                            <button class="btn-primary" onclick="confirmPayment()" data-key="confirm-payment">
+                                <i class="fas fa-lock"></i>
+                                <span>立即支付</span>
+                            </button>
+                        </div>
+
+                        <div class="security-badges">
+                            <div class="badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span data-key="secure-payment">安全支付</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-lock"></i>
+                                <span data-key="encrypted">256位加密</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-certificate"></i>
+                                <span data-key="certified">认证商家</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 支付状态模态框 -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="payment-status">
+                <div class="status-icon" id="status-icon">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <h3 id="status-title" data-key="processing-payment">正在处理支付...</h3>
+                <p id="status-message" data-key="please-wait">请稍候，不要关闭页面</p>
+                <div class="status-actions" id="status-actions" style="display: none;">
+                    <button class="btn-primary" onclick="goToOrderConfirmation()" data-key="view-order">查看订单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-key="company-name">软件服务</h3>
+                    <p data-key="footer-desc">专业的软件服务平台，为您提供内容系统、博客系统、商城系统和APP开发服务。</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="quick-links">快速链接</h4>
+                    <ul>
+                        <li><a href="index.html" data-key="home">首页</a></li>
+                        <li><a href="category.html" data-key="categories">解决方案</a></li>
+                        <li><a href="#" data-key="about">關於我們</a></li>
+                        <li><a href="#" data-key="contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="customer-service">客户服务</h4>
+                    <ul>
+                        <li><a href="#" data-key="shipping">服務說明</a></li>
+                        <li><a href="#" data-key="returns">退款政策</a></li>
+                        <li><a href="#" data-key="size-guide">使用指南</a></li>
+                        <li><a href="#" data-key="faq">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="follow-us">关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024  x968367Studio Limited <span data-key="all-rights">版权所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

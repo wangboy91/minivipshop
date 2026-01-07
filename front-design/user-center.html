@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人中心 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 100px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        .profile-sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        .user-info {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 10px;
+        }
+        .profile-menu li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+        .profile-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .profile-menu a.active, .profile-menu a:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+        .profile-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f7fafc;
+        }
+        .order-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #edf2f7;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        .order-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .status-paid { background: #c6f6d5; color: #276749; }
+        .status-pending { background: #feebc8; color: #9c4221; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="index.html">軟體服務</a></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">首頁</a></li>
+                <li class="nav-item"><a href="#" onclick="logout()" class="nav-link">登出</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="user-info">
+                <div class="avatar-placeholder" id="userAvatar">U</div>
+                <h3 id="userName">載入中...</h3>
+                <p id="userEmail" style="color: #718096; font-size: 0.9rem;">...</p>
+            </div>
+            <ul class="profile-menu">
+                <li><a href="#" class="active"><i class="fas fa-box-open"></i> 我的訂單</a></li>
+                <li><a href="#"><i class="fas fa-user-cog"></i> 帳號設定</a></li>
+            </ul>
+        </aside>
+        
+        <main class="profile-content">
+            <h2 class="section-title">購買紀錄</h2>
+            <div id="orderList">
+                <!-- 訂單將通過 JS 動態加載 -->
+                <p style="text-align: center; color: #718096; padding: 40px;">暫無訂單記錄</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/language.js"></script>
+    <script>
+        // 檢查登入狀態
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            window.location.href = 'user-register.html';
+        } else {
+            document.getElementById('userName').textContent = currentUser.username;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = currentUser.username[0].toUpperCase();
+        }
+
+        // 載入訂單
+        const allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+        const myOrders = allOrders.filter(order => order.userId === currentUser.id);
+        const orderListEl = document.getElementById('orderList');
+
+        if (myOrders.length > 0) {
+            orderListEl.innerHTML = myOrders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>訂單編號: ${order.id}</span>
+                        <span>${new Date(order.date).toLocaleString()}</span>
+                        <span class="order-status status-paid">${order.status || '已付款'}</span>
+                    </div>
+                    ${order.items.map(item => `
+                        <div class="order-item">
+                            <img src="${item.image || 'https://via.placeholder.com/60'}" alt="${item.name}">
+                            <div style="flex: 1">
+                                <h4>${item.name}</h4>
+                                <p style="color: #718096">數量: ${item.quantity} x $${item.price}</p>
+                            </div>
+                            <div style="font-weight: bold">$${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                    `).join('')}
+                    <div style="text-align: right; margin-top: 15px; padding-top: 10px; border-top: 1px solid #edf2f7;">
+                        <strong>總計: $${order.total}</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

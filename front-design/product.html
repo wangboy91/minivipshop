@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>產品詳情 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-key="home">首頁</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link" data-key="categories">解決方案</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=membership" data-key="membership">内容系统</a></li>
+                        <li><a href="category.html?type=currency" data-key="currency">博客系统</a></li>
+                        <li><a href="category.html?type=points" data-key="points">商城系统</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html" data-key="home">首页</a>
+            <span>/</span>
+            <a href="category.html" data-key="categories">解决方案</a>
+            <span>/</span>
+            <span id="product-breadcrumb">商品详情</span>
+        </div>
+    </div>
+
+    <!-- 商品详情页面 -->
+    <main class="product-page">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="https://dummyimage.com/600x600/667eea/ffffff.png&text=Product+Image" alt="Product Image">
+                        <div class="image-zoom">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active">
+                            <img src="https://dummyimage.com/150x150/667eea/ffffff.png&text=Thumb+1" alt="Thumbnail 1">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="https://dummyimage.com/150x150/764ba2/ffffff.png&text=Thumb+2" alt="Thumbnail 2">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="https://dummyimage.com/150x150/e74c3c/ffffff.png&text=Thumb+3" alt="Thumbnail 3">
+                        </div>
+                        <div class="thumbnail">
+                            <img src="https://dummyimage.com/150x150/8e44ad/ffffff.png&text=Thumb+4" alt="Thumbnail 4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <h1 id="product-title">软件服务名称</h1>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-text">(4.5) 128 <span data-key="reviews">评价</span></span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price" id="product-price">$4.99</span>
+                        <span class="original-price" id="original-price">$7.99</span>
+                        <span class="discount-badge">-25%</span>
+                    </div>
+                    
+                    <div class="product-description">
+                        <p id="product-desc">這是一款專業的軟體服務解決方案，提供全面的技術支持，安全可靠，支持多種部署方式。</p>
+                    </div>
+
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label data-key="quantity">数量：</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="qty-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn-secondary add-to-cart" onclick="addToCartFromProduct()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span data-key="add-to-cart">加入购物车</span>
+                        </button>
+                        <button class="btn-primary buy-now" onclick="goToPayment()">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-key="purchase-now">立即购买</span>
+                        </button>
+                        <button class="btn-wishlist demo-now">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <span data-key="free-shipping">快速部署</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-undo"></i>
+                            <span data-key="easy-returns">30天退款保证</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span data-key="quality-guarantee">技術支持</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品详细信息标签页 -->
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="description" data-key="description">产品描述</button>
+                    <button class="tab-header" data-tab="specifications" data-key="specifications">技术规格</button>
+                    <button class="tab-header" data-tab="reviews" data-key="reviews">用户评价</button>
+                    <button class="tab-header" data-tab="shipping" data-key="shipping">部署说明</button>
+                </div>
+                
+                <div class="tab-contents">
+                    <div class="tab-content active" id="description">
+                        <h3 data-key="product-details">服务详情</h3>
+                        <p>这款软件服务提供全面的技术解决方案，支持多种部署方式，快速上线。适合企业用户，也可用于个人项目。</p>
+                        <ul>
+                            <li data-key="material">适用平台：Web/移动端/桌面端</li>
+                            <li data-key="care">技術支持：1年免費</li>
+                            <li data-key="origin">开发语言：JavaScript/Python</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tab-content" id="specifications">
+                        <h3 data-key="size-chart">服务套餐</h3>
+                        <table class="size-chart">
+                            <thead>
+                                <tr>
+                                    <th data-key="size">套餐</th>
+                                    <th data-key="users">用户数</th>
+                                    <th data-key="storage">存储空间</th>
+                                    <th data-key="support">技术支持</th>
+                                    <th data-key="price">价格</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>基础版</td>
+                                    <td>10用户</td>
+                                    <td>10GB</td>
+                                    <td>邮件支持</td>
+                                    <td>$99/月</td>
+                                </tr>
+                                <tr>
+                                    <td>专业版</td>
+                                    <td>50用户</td>
+                                    <td>50GB</td>
+                                    <td>在线支持</td>
+                                    <td>$199/月</td>
+                                </tr>
+                                <tr>
+                                    <td>企业版</td>
+                                    <td>无限用户</td>
+                                    <td>100GB</td>
+                                    <td>专属支持</td>
+                                    <td>$399/月</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="tab-content" id="reviews">
+                        <h3 data-key="customer-reviews">用户评价</h3>
+                        <div class="reviews-summary">
+                            <div class="rating-overview">
+                                <div class="overall-rating">
+                                    <span class="rating-score">4.5</span>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="total-reviews">128 <span data-key="reviews">评价</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-list">
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">张***</span>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="review-date">2024-03-15</span>
+                                </div>
+                                <p class="review-text">部署很快，服務穩定，套餐合適，技術支持也很及時。</p>
+                            </div>
+                            <div class="review-item">
+                                <div class="reviewer-info">
+                                    <span class="reviewer-name">李***</span>
+                                    <div class="review-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="review-date">2024-03-12</span>
+                                </div>
+                                <p class="review-text">功能很完善，界面很美观，就是文档稍微有点简略。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="shipping">
+                        <h3 data-key="shipping-info">部署信息</h3>
+                        <div class="delivery-info">
+                            <div class="delivery-option">
+                                <h4 data-key="standard-shipping">标准部署</h4>
+                                <p data-key="standard-desc">1-3个工作日完成，包含基础配置</p>
+                            </div>
+                            <div class="shipping-option">
+                                <h4 data-key="express-shipping">快速部署</h4>
+                                <p data-key="express-desc">24小时内完成，包含高级配置</p>
+                            </div>
+                            <div class="shipping-option">
+                                <h4 data-key="same-day">定制部署</h4>
+                                <p data-key="same-day-desc">根据需求定制，专属技术团队支持</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 相关商品推荐 -->
+            <section class="related-products">
+                <h2 class="section-title" data-key="related-products">相关服务</h2>
+                <div class="product-grid" id="related-products-grid">
+                    <!-- 相关商品将通过JavaScript动态加载 -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>软件服务</h3>
+                    <p data-key="footer-desc">专业的软件服务平台，为您提供内容系统、博客系统、商城系统和APP开发服务。</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="quick-links">快速链接</h4>
+                    <ul>
+                        <li><a href="index.html" data-key="home">首页</a></li>
+                        <li><a href="category.html" data-key="categories">商品分类</a></li>
+                        <li><a href="#" data-key="about">關於我們</a></li>
+                        <li><a href="#" data-key="contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="customer-service">客户服务</h4>
+                    <ul>
+                        <li><a href="#" data-key="shipping">到账说明</a></li>
+                        <li><a href="#" data-key="returns">退款政策</a></li>
+                        <li><a href="#" data-key="size-guide">使用指南</a></li>
+                        <li><a href="#" data-key="faq">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="follow-us">关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 x968367 Studio Limited <span data-key="all-rights">版权所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

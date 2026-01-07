@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>軟體服務 - 專業軟體服務提供商</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/button-effects.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-key="home">首页</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link" data-key="categories">产品服务</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=cms" data-key="cms">内容管理系统</a></li>
+                        <li><a href="category.html?type=blog" data-key="blog">博客系统</a></li>
+                        <li><a href="category.html?type=shop" data-key="shop">商城系统</a></li>
+                        <li><a href="category.html?type=app" data-key="app">移动应用</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 轮播图 -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                <div class="slide-content">
+                    <h2 data-key="banner1-title">企业级内容管理系统</h2>
+                    <p data-key="banner1-desc">高效管理企业内容，提升工作效率</p>
+                    <div class="slide-buttons">
+                        <a href="payment.html" class="btn-primary" title="了解详情">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-key="learn-more">了解详情</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(135deg, #764ba2, #e74c3c);">
+                <div class="slide-content">
+                    <h2 data-key="banner2-title">智能博客系统</h2>
+                    <p data-key="banner2-desc">打造专业博客，展示企业风采</p>
+                    <div class="slide-buttons">
+                        <a href="payment.html" class="btn-primary" title="了解详情">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-key="learn-more">了解详情</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(135deg, #e74c3c, #27ae60);">
+                <div class="slide-content">
+                    <h2 data-key="banner3-title">商城系统解决方案</h2>
+                    <p data-key="banner3-desc">一站式电商平台，助力业务增长</p>
+                    <div class="slide-buttons">
+                        <a href="payment.html" class="btn-primary" title="了解详情">
+                            <i class="fas fa-info-circle"></i>
+                            <span data-key="learn-more">了解详情</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- 特色服务 -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title" data-key="featured-services">核心产品</h2>
+            <div class="category-grid">
+                <div class="category-card" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <div class="category-overlay">
+                        <h3 data-key="cms">内容管理系统</h3>
+                        <a href="category.html?type=cms" class="btn-secondary" data-key="view-all">了解详情</a>
+                    </div>
+                </div>
+                <div class="category-card" style="background: linear-gradient(135deg, #764ba2, #8e44ad);">
+                    <div class="category-overlay">
+                        <h3 data-key="blog">博客系统</h3>
+                        <a href="category.html?type=blog" class="btn-secondary" data-key="view-all">了解详情</a>
+                    </div>
+                </div>
+                <div class="category-card" style="background: linear-gradient(135deg, #e74c3c, #27ae60);">
+                    <div class="category-overlay">
+                        <h3 data-key="shop">商城系统</h3>
+                        <a href="category.html?type=shop" class="btn-secondary" data-key="view-all">了解详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门服务 -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title" data-key="hot-services">热门服务</h2>
+            <div class="product-grid" id="featured-products-grid">
+                <!-- 服务将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>软件服务</h3>
+                    <p data-key="footer-desc">專業的軟體服務提供商，為企業提供全面的數位化解決方案。</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="quick-links">快速链接</h4>
+                    <ul>
+                        <li><a href="index.html" data-key="home">首页</a></li>
+                        <li><a href="category.html" data-key="categories">产品服务</a></li>
+                        <li><a href="#" data-key="about">關於我們</a></li>
+                        <li><a href="#" data-key="contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="customer-service">客户服务</h4>
+                    <ul>
+                        <li><a href="#" data-key="support">技術支持</a></li>
+                        <li><a href="#" data-key="documentation">产品文档</a></li>
+                        <li><a href="#" data-key="tutorials">使用教程</a></li>
+                        <li><a href="#" data-key="faq">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="follow-us">关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 x968367 Studio Limited <span data-key="all-rights">版權所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/main.js?v=2"></script>
+    <script src="js/list-cart.js?v=2"></script>
+</body>
+</html>

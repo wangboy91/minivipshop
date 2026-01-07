@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購物車 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">X軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-key="home">首頁</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link" data-key="categories">解決方案</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=cms" data-key="cms">内容系统</a></li>
+                        <li><a href="category.html?type=blog" data-key="blog">博客系统</a></li>
+                        <li><a href="category.html?type=shop" data-key="shop">商城系统</a></li>
+                        <li><a href="category.html?type=app" data-key="app">移动应用</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html" data-key="home">首页</a>
+            <span>/</span>
+            <span data-key="shopping-cart">購物車</span>
+        </div>
+    </div>
+
+    <!-- 购物车页面 -->
+    <main class="cart-page">
+        <div class="container">
+            <h1 class="page-title" data-key="shopping-cart">購物車</h1>
+            
+            <div class="cart-content">
+                <div class="cart-header">
+                    <div class="cart-select-all">
+                        <input type="checkbox" id="select-all" onchange="selectAllItems()">
+                        <label for="select-all" data-key="select-all">全選</label>
+                    </div>
+                    <button class="btn-secondary" onclick="removeSelectedItems()" data-key="remove-selected">刪除選中</button>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    <!-- 购物车商品将通过JavaScript动态加载 -->
+                </div>
+                
+                <div class="cart-empty" id="cart-empty" style="display: none;">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 data-key="cart-empty">購物車是空的</h3>
+                    <p data-key="cart-empty-desc">快去選擇您需要的軟體服務吧！</p>
+                    <a href="category.html" class="btn-primary" data-key="continue-shopping">繼續購物</a>
+                </div>
+
+                <div class="cart-summary" id="cart-summary">
+                    <div class="summary-card">
+                        <h3 data-key="order-summary">訂單摘要</h3>
+                        <div class="summary-row">
+                            <span data-key="subtotal">小計：</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span data-key="shipping">服務費：</span>
+                            <span id="shipping-cost">$0.00</span>
+                        </div>
+                        <div class="summary-row discount">
+                            <span data-key="discount">優惠：</span>
+                            <span id="discount">-$0.00</span>
+                        </div>
+                        <hr>
+                        <div class="summary-row total">
+                            <span data-key="total">總計：</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        
+                        <div class="coupon-section">
+                            <h4 data-key="coupon">優惠券</h4>
+                            <div class="coupon-input">
+                                <input type="text" id="coupon-code" placeholder="請輸入優惠券代碼" data-key-placeholder="coupon-placeholder">
+                                <button class="btn-secondary" onclick="applyCouponCode()" data-key="apply">使用</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary checkout-btn" onclick="proceedToCheckout()" data-key="proceed-checkout">
+                            <i class="fas fa-lock"></i>
+                            <span>安全结账</span>
+                        </button>
+                        
+                        <div class="payment-methods">
+                            <p data-key="accepted-payments">支援的支付方式：</p>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-alipay"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐商品 -->
+            <section class="recommended-products">
+                <h2 class="section-title" data-key="you-may-like">您可能喜歡</h2>
+                <div class="product-grid" id="recommended-products-grid">
+                    <!-- 推荐商品将通过JavaScript动态加载 -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>軟體服務</h3>
+                    <p data-key="footer-desc">專業的軟體服務平台，為您提供內容系統、部落格系統、商城系統和APP開發服務。</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="quick-links">快速連結</h4>
+                    <ul>
+                        <li><a href="index.html" data-key="home">首页</a></li>
+                        <li><a href="category.html" data-key="categories">商品分類</a></li>
+                        <li><a href="#" data-key="about">關於我們</a></li>
+                        <li><a href="#" data-key="contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="customer-service">客戶服務</h4>
+                    <ul>
+                        <li><a href="#" data-key="shipping">到賬說明</a></li>
+                        <li><a href="#" data-key="returns">退款政策</a></li>
+                        <li><a href="#" data-key="size-guide">使用指南</a></li>
+                        <li><a href="#" data-key="faq">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="follow-us">關注我們</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 x968367 Studio Limited <span data-key="all-rights">版權所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

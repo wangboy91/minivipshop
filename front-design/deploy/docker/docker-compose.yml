@@ -1,0 +1,13 @@
+
+
+services:
+  xclubshop:
+    build: 
+      context: ../../
+      dockerfile: deploy/docker/Dockerfile
+    ports:
+      - "8800:80"
+    restart: unless-stopped
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技 - 軟體解決方案中心</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/button-effects.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .solution-hall {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .solution-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .solution-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .solution-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-card:hover .solution-image img {
+            transform: scale(1.1);
+        }
+        
+        .solution-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #28a745;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .solution-info {
+            padding: 1.5rem;
+        }
+        
+        .solution-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .solution-category {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .solution-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .solution-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .solution-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-demo {
+            flex: 1;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-contact {
+            flex: 1;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-contact:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">科技</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首頁</a>
+                </li>
+                <li class="nav-item">
+                    <a href="solutions.html" class="nav-link active">解決方案</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link">產品服務</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=cms">內容管理系統</a></li>
+                        <li><a href="category.html?type=blog">博客系統</a></li>
+                        <li><a href="category.html?type=shop">商城系統</a></li>
+                        <li><a href="category.html?type=app">移動應用</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 解决方案中心 -->
+    <section class="solution-hall">
+        <div class="container">
+            <h1 class="section-title"> 軟體解決方案中心</h1>
+            <p class="section-subtitle">為企業提供專業的軟體服務和數位化解決方案</p>
+            
+            <div class="solution-grid">
+                <!-- 企业内容管理系统 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/667eea/ffffff.png&text=Enterprise+CMS" alt="企业内容管理系统">
+                        <div class="solution-status">热门服务</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">企業內容管理系統</h3>
+                        <p class="solution-category">CMS • 企业级 • 内容管理</p>
+                        <p class="solution-description">專業的企業級內容管理平台，支援多站點管理、工作流審批、權限控制等功能。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1.5K</div>
+                                <div class="stat-label">企業用戶</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.9</div>
+                                <div class="stat-label">客戶評分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">21K</div>
+                                <div class="stat-label">網站部署</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" onclick="viewDemo('enterprise-cms')">
+                                <i class="fas fa-eye"></i> 查看演示
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('enterprise-cms')">
+                                <i class="fas fa-envelope"></i> 聯繫銷售
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 智能博客系统 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/764ba2/ffffff.png&text=Smart+Blog" alt="智能博客系统">
+                        <div class="solution-status">最新版本</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">智能博客系统</h3>
+                        <p class="solution-category">博客 • SEO • 内容创作</p>
+                        <p class="solution-description">现代化的博客平台，支持AI写作助手、SEO优化、多语言、社交媒体集成等功能。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">8.9K</div>
+                                <div class="stat-label">博主用戶</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.8</div>
+                                <div class="stat-label">客户评分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">180K</div>
+                                <div class="stat-label">博客站點</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" onclick="viewDemo('smart-blog')">
+                                <i class="fas fa-eye"></i> 查看演示
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('smart-blog')">
+                                <i class="fas fa-envelope"></i> 联系销售
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 电商商城系统 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/e74c3c/ffffff.png&text=Ecommerce+Shop" alt="电商商城系统">
+                        <div class="solution-status">热门方案</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">电商商城系统</h3>
+                        <p class="solution-category">电商 • 支付 • 订单管理</p>
+                        <p class="solution-description">完整的电商解决方案，支持多店铺、多支付方式、库存管理、营销活动等功能。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">23.4K</div>
+                                <div class="stat-label">商家用戶</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.7</div>
+                                <div class="stat-label">客户评分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">320K</div>
+                                <div class="stat-label">訂單處理</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" onclick="viewDemo('ecommerce-shop')">
+                                <i class="fas fa-eye"></i> 查看演示
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('ecommerce-shop')">
+                                <i class="fas fa-envelope"></i> 联系销售
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 移动应用开发 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/8e44ad/ffffff.png&text=Mobile+App" alt="移动应用开发">
+                        <div class="solution-status">定制服务</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">移动应用开发</h3>
+                        <p class="solution-category">APP • 跨平台 • 原生开发</p>
+                        <p class="solution-description">专业的移动应用开发服务，支持iOS、Android、小程序等多平台开发。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">6.7K</div>
+                                <div class="stat-label">應用項目</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.8</div>
+                                <div class="stat-label">客户评分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">120K</div>
+                                <div class="stat-label">用戶下載</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" onclick="viewDemo('mobile-app')">
+                                <i class="fas fa-eye"></i> 查看案例
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('mobile-app')">
+                                <i class="fas fa-envelope"></i> 聯繫開發
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 云服务平台 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/27ae60/ffffff.png&text=Cloud+Platform" alt="云服务平台">
+                        <div class="solution-status">云服务</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">云服务平台</h3>
+                        <p class="solution-category">云服务 • 部署 • 运维</p>
+                        <p class="solution-description">企业级云服务平台，提供弹性计算、存储、数据库、安全等一站式云服务。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">12.3K</div>
+                                <div class="stat-label">企業客戶</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4.9</div>
+                                <div class="stat-label">客户评分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">250K</div>
+                                <div class="stat-label">服務實例</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" onclick="viewDemo('cloud-platform')">
+                                <i class="fas fa-eye"></i> 查看服務
+                            </button>
+                            <button class="btn-contact" onclick="contactSales('cloud-platform')">
+                                <i class="fas fa-envelope"></i> 聯繫諮詢
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI智能解决方案 -->
+                <div class="solution-card">
+                    <div class="solution-image">
+                        <img src="https://dummyimage.com/1000x600/3498db/ffffff.png&text=AI+Solutions" alt="AI智能解决方案">
+                        <div class="solution-status">AI服务</div>
+                    </div>
+                    <div class="solution-info">
+                        <h3 class="solution-title">AI智能解决方案</h3>
+                        <p class="solution-category">AI • 智能 • 自动化</p>
+                        <p class="solution-description">基于人工智能的智能解决方案，包括智能客服、数据分析、自动化流程等。</p>
+                        <div class="solution-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">开发中</div>
+                                <div class="stat-label">服務狀態</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">--</div>
+                                <div class="stat-label">客户评分</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">50K</div>
+                                <div class="stat-label">意向客戶</div>
+                            </div>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn-demo" style="background: #95a5a6;" disabled>
+                                <i class="fas fa-clock"></i> 即將推出
+                            </button>
+                            <button class="btn-contact" onclick="preOrder('ai-solutions')">
+                                <i class="fas fa-bell"></i> 預約體驗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-key="company-name">软件服务</h3>
+                    <p>专业的软件服务提供商，为企业提供全方位的数字化解决方案。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="index.html">首頁</a></li>
+                        <li><a href="solutions.html">解决方案</a></li>
+                        <li><a href="category.html">产品服务</a></li>
+                        <li><a href="#">關於我們</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>客戶服務</h4>
+                    <ul>
+                        <li><a href="#">服務說明</a></li>
+                        <li><a href="#">技術支持</a></li>
+                        <li><a href="#">企業合作</a></li>
+                        <li><a href="#">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>關注我們</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 x968367 Studio Limited 版权所有.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/list-cart.js"></script>
+    <script>
+        function viewDemo(solutionId) {
+            // 模拟查看演示
+            showNotification('正在加載演示...');
+            setTimeout(() => {
+                alert(`欢迎查看 ${getSolutionName(solutionId)} 演示！\n\n演示内容正在加载中，请稍候...`);
+            }, 1000);
+        }
+        
+        function contactSales(solutionId) {
+            // 跳转到联系页面
+            window.location.href = `category.html?solution=${solutionId}`;
+        }
+        
+        function preOrder(solutionId) {
+            showNotification('预约成功！服务上线时将第一时间通知您。');
+        }
+        
+        function getSolutionName(solutionId) {
+            const solutionNames = {
+                'enterprise-cms': '企业内容管理系统',
+                'smart-blog': '智能博客系统',
+                'ecommerce-shop': '电商商城系统',
+                'mobile-app': '移动应用开发',
+                'cloud-platform': '云服务平台',
+                'ai-solutions': 'AI智能解决方案'
+            };
+            return solutionNames[solutionId] || '未知服务';
+        }
+    </script>
+</body>
+</html>

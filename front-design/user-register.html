@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用戶註冊 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/button-effects.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 120px auto 60px;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .auth-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2d3748;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .auth-btn:hover {
+            transform: translateY(-2px);
+        }
+        .auth-links {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .auth-links a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+        .login-link {
+            display: none; /* 暫時隱藏，因為沒有 login.html */
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link" data-key="home">首頁</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <h2 class="auth-title">註冊帳號</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>使用者名稱</label>
+                <input type="text" id="username" required placeholder="請輸入使用者名稱">
+            </div>
+            <div class="form-group">
+                <label>電子郵件</label>
+                <input type="email" id="email" required placeholder="請輸入電子郵件">
+            </div>
+            <div class="form-group">
+                <label>密碼</label>
+                <input type="password" id="password" required placeholder="請輸入密碼">
+            </div>
+            <div class="form-group">
+                <label>確認密碼</label>
+                <input type="password" id="confirmPassword" required placeholder="請再次輸入密碼">
+            </div>
+            <button type="submit" class="auth-btn">立即註冊</button>
+        </form>
+        <div class="auth-links">
+            <p>已有帳號？ <a href="#" onclick="alert('登入頁面開發中')">立即登入</a></p>
+        </div>
+    </div>
+
+    <script src="js/language.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('兩次輸入的密碼不一致');
+                return;
+            }
+
+            // 模擬註冊邏輯
+            const user = {
+                id: Date.now(),
+                username,
+                email,
+                password, // 實際專案中不應明文儲存
+                role: 'user',
+                joinDate: new Date().toISOString()
+            };
+
+            // 儲存到 localStorage 模擬資料庫
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            if (users.some(u => u.username === username)) {
+                alert('使用者名稱已存在');
+                return;
+            }
+
+            users.push(user);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // 自動登入
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            
+            alert('註冊成功！即將跳轉至個人中心');
+            window.location.href = 'user-center.html';
+        });
+    </script>
+</body>
+</html>

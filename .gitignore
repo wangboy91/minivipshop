@@ -1,0 +1,43 @@
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+.trae/
+*.swp
+*.swo
+
+# C# / .NET
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+*.user
+*.suo
+*.userprefs
+*.launchSettings.json
+appsettings.Development.json
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+.output/
+.nuxt/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="checkout-title">結賬 - 軟體服務</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" data-key="logo">軟體服務</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-key="home">首頁</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="category.html" class="nav-link" data-key="categories">解決方案</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category.html?type=cms" data-key="cms">内容系统</a></li>
+                        <li><a href="category.html?type=blog" data-key="blog">博客系统</a></li>
+                        <li><a href="category.html?type=shop" data-key="shop">商城系统</a></li>
+                        <li><a href="category.html?type=app" data-key="app">移动应用</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <span id="current-lang">EN</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 结账进度条 -->
+    <div class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <span data-key="shopping-cart">购物车</span>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <span data-key="checkout">结账</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span data-key="payment">支付</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span data-key="confirmation">确认</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结账页面 -->
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <!-- 账单信息 -->
+                        <section class="form-section">
+                            <h2 data-key="billing-info">账单信息</h2>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="firstName" data-key="first-name">姓名 *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName" data-key="last-name">姓氏 *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="email" data-key="email">邮箱 *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="phone" data-key="phone">手机号码 *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="address" data-key="address">详细地址 *</label>
+                                    <input type="text" id="address" name="address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city" data-key="city">城市 *</label>
+                                    <input type="text" id="city" name="city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="province" data-key="province">省份 *</label>
+                                    <input type="text" id="province" name="province" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postalCode" data-key="postal-code">邮政编码 *</label>
+                                    <input type="text" id="postalCode" name="postalCode" required>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 服务级别 -->
+                        <section class="form-section">
+                            <h2 data-key="service-level">服务级别</h2>
+                            <div class="service-options">
+                                <label class="service-option">
+                                    <input type="radio" name="service" value="standard" checked>
+                                    <div class="option-content">
+                                        <div class="option-info">
+                                            <h4 data-key="standard-service">标准服务</h4>
+                                            <p data-key="standard-desc">1-3个工作日完成部署</p>
+                                        </div>
+                                        <div class="option-price" data-key="free">免费</div>
+                                    </div>
+                                </label>
+                                <label class="service-option">
+                                    <input type="radio" name="service" value="express">
+                                    <div class="option-content">
+                                        <div class="option-info">
+                                            <h4 data-key="express-service">快速服务</h4>
+                                            <p data-key="express-desc">24小时内完成部署</p>
+                                        </div>
+                                        <div class="option-price">¥150</div>
+                                    </div>
+                                </label>
+                                <label class="service-option">
+                                    <input type="radio" name="service" value="premium">
+                                    <div class="option-content">
+                                        <div class="option-info">
+                                            <h4 data-key="premium-service">定制服务</h4>
+                                            <p data-key="premium-desc">专属技术团队支持</p>
+                                        </div>
+                                        <div class="option-price">¥500</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- 支付方式 -->
+                        <section class="form-section">
+                            <h2 data-key="payment-method">支付方式</h2>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="alipay" checked>
+                                    <div class="option-content">
+                                        <i class="fab fa-alipay"></i>
+                                        <span data-key="alipay">支付宝</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="wechat">
+                                    <div class="option-content">
+                                        <i class="fab fa-weixin"></i>
+                                        <span data-key="wechat-pay">微信支付</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card">
+                                    <div class="option-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span data-key="credit-card">信用卡</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- 信用卡信息 -->
+                            <div class="card-details" id="card-details" style="display: none;">
+                                <div class="form-grid">
+                                    <div class="form-group full-width">
+                                        <label for="cardNumber" data-key="card-number">卡号 *</label>
+                                        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" data-key-placeholder="card-number-placeholder">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="expiryDate" data-key="expiry-date">有效期 *</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" data-key-placeholder="expiry-date-placeholder">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv" data-key="cvv">CVV *</label>
+                                        <input type="text" id="cvv" name="cvv" placeholder="123" data-key-placeholder="cvv-placeholder">
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label for="cardName" data-key="cardholder-name">持卡人姓名 *</label>
+                                        <input type="text" id="cardName" name="cardName" data-key-placeholder="cardholder-name-placeholder">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 订单备注 -->
+                        <section class="form-section">
+                            <h2 data-key="order-notes">订单备注</h2>
+                            <div class="form-group">
+                                <textarea id="orderNotes" name="orderNotes" rows="4" placeholder="如有特殊要求，请在此说明..." data-key-placeholder="order-notes-placeholder"></textarea>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+
+                <!-- 订单摘要 -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3 data-key="order-summary">订单摘要</h3>
+                        
+                        <div class="order-items" id="checkout-items">
+                            <!-- 订单商品将通过JavaScript动态加载 -->
+                        </div>
+
+                        <div class="summary-calculations" id="order-summary">
+                            <!-- 订单摘要将通过JavaScript动态加载 -->
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button type="button" class="btn-secondary" onclick="goBack()" data-key="back-to-cart">返回购物车</button>
+                            <button type="submit" class="btn-primary" onclick="proceedToPayment()" data-key="place-order">
+                                <i class="fas fa-lock"></i>
+                                <span>提交订单</span>
+                            </button>
+                        </div>
+
+                        <div class="security-info">
+                            <div class="security-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span data-key="secure-checkout">安全结账</span>
+                            </div>
+                            <div class="security-item">
+                                <i class="fas fa-lock"></i>
+                                <span data-key="ssl-encrypted">SSL加密</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-key="company-name">软件服务</h3>
+                    <p data-key="footer-desc">专业的软件服务平台，为您提供内容系统、博客系统、商城系统和APP开发服务。</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="quick-links">快速链接</h4>
+                    <ul>
+                        <li><a href="index.html" data-key="home">首页</a></li>
+                        <li><a href="category.html" data-key="categories">商品分类</a></li>
+                        <li><a href="#" data-key="about">關於我們</a></li>
+                        <li><a href="#" data-key="contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="customer-service">客户服务</h4>
+                    <ul>
+                        <li><a href="#" data-key="delivery">交付说明</a></li>
+                        <li><a href="#" data-key="returns">退款政策</a></li>
+                        <li><a href="#" data-key="size-guide">使用指南</a></li>
+                        <li><a href="#" data-key="faq">常見問題</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-key="follow-us">关注我们</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-key="copyright">© 2024  Studio Limited <span data-key="all-rights">版权所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/language.js?v=2"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
